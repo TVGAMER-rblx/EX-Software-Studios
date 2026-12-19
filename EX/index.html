@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EX - Executor Roblox For Fun</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background: #151515;
+            color: #E5E5E5;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+       .top-bar {
+    height: 48px;
+    padding: 0 15px;
+}
+
+.logo {
+    font-size: 24px;
+}
+
+.page {
+    padding: 10px;
+    gap: 8px;
+}
+
+.navigation {
+    padding: 4px 8px;
+}
+
+.nav-button {
+    padding: 8px 14px;
+}
+
+        .nav-button:hover {
+            background: #383838;
+            color: white;
+        }
+
+        .nav-button.active {
+            background: #8B0000;
+            color: white;
+            font-weight: bold;
+        }
+
+        .main-content {
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #EEEEEE;
+        }
+
+        .editor-panel {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: #1E1E1E;
+            border: 1px solid #383838;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .editor-header {
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            background: #252526;
+            border-bottom: 1px solid #383838;
+        }
+
+        .editor-workspace {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .line-numbers {
+            width: 45px;
+            flex-shrink: 0;
+            padding: 12px 10px;
+            background: #1E1E1E;
+            color: #666666;
+            text-align: right;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 22px;
+            overflow: hidden;
+            white-space: pre;
+        }
+
+        #codeEditor {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            resize: none;
+            outline: none;
+            border: none;
+            padding: 12px;
+            background: #1E1E1E;
+            color: #D4D4D4;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            line-height: 22px;
+            tab-size: 4;
+            white-space: pre;
+            overflow: auto;
+        }
+
+        #codeEditor::placeholder {
+            color: #666666;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .script-name {
+            flex: 1;
+            min-width: 150px;
+            background: #252525;
+            border: 1px solid #444444;
+            color: white;
+            border-radius: 5px;
+            padding: 11px;
+            outline: none;
+        }
+
+        .action-button {
+            background: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 11px 18px;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background: #A00000;
+        }
+
+        .secondary-button {
+            background: #333333;
+            color: white;
+            border: 1px solid #484848;
+            border-radius: 5px;
+            padding: 11px 18px;
+            cursor: pointer;
+        }
+
+        .console {
+            height: 105px;
+            flex-shrink: 0;
+            background: #191919;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            padding: 10px;
+            overflow-y: auto;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            color: #AAAAAA;
+        }
+
+        .console-title {
+            color: #EEEEEE;
+            margin-bottom: 9px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .console-message {
+            margin-bottom: 5px;
+        }
+
+        .saves-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            overflow-y: auto;
+        }
+
+        .save-item {
+            background: #252525;
+            border: 1px solid #383838;
+            border-radius: 6px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .save-name {
+            flex: 1;
+            font-family: Consolas, monospace;
+        }
+
+        .empty-message {
+            color: #888888;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .settings-card {
+            background: #252525;
+            border: 1px solid #383838;
+            padding: 20px;
+            border-radius: 6px;
+            color: #AAAAAA;
+        }
+
+/* INJECT BUTTON */
+.inject-button {
+    margin-left: auto;
+    background: #8B0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.inject-button:hover {
+    background: #A00000;
+}
+
+.inject-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+        .bottom-bar {
+            height: 32px;
+            flex-shrink: 0;
+            background: #202020;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: #888888;
+            font-size: 11px;
+        }
+        /* COMPACT WINDOW SUPPORT */
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    min-width: 0;
+}
+
+* {
+    box-sizing: border-box;
+}/* COMPACT EDITOR LAYOUT */
+.top-bar {
+    height: 42px;
+    padding: 0 12px;
+}
+
+.logo {
+    font-size: 23px;
+}
+
+.navigation {
+    padding: 3px 8px;
+    gap: 5px;
+}
+
+.nav-button {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.page {
+    padding: 8px;
+    gap: 6px;
+}
+
+.section-title {
+    font-size: 16px;
+}
+
+.toolbar {
+    gap: 5px;
+}
+
+.script-name {
+    min-width: 90px;
+    padding: 8px;
+}
+
+.action-button,
+.secondary-button {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.editor-panel {
+    flex: 1;
+    min-height: 100px;
+}
+
+#codeEditor {
+    font-size: 13px;
+    padding: 8px;
+    line-height: 19px;
+}
+
+.line-numbers {
+    font-size: 13px;
+    line-height: 19px;
+    padding: 8px;
+}
+
+.console {
+    height: 65px;
+    min-height: 45px;
+    padding: 7px;
+}
+
+.bottom-bar {
+    height: 25px;
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="logo">EX</div>
+        <div class="top-label">Executor Roblox For Fun</div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <button class="nav-button active" data-page="home">Home</button>
+        <button class="nav-button" data-page="saves">Saves</button>
+        <button class="nav-button" data-page="settings">Settings</button>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+
+            <h2 class="section-title">Script Editor</h2>
+
+            <div class="toolbar">
+                <input
+                    id="scriptName"
+                    class="script-name"
+                    type="text"
+                    placeholder="Enter script name..."
+                    maxlength="60"
+                >
+
+                <button class="action-button" id="saveButton">
+    Save Script
+</button>
+
+<button class="secondary-button" id="newButton">
+    New Script
+</button>
+
+<button class="action-button" id="executeButton">
+    Execute
+</button>
+            </div>
+
+            <div class="editor-panel">
+
+                <div class="editor-header">
+                    <span id="editorTitle">Untitled.lua</span>
+                </div>
+
+                <div class="editor-workspace">
+
+                    <div id="lineNumbers" class="line-numbers">1</div>
+
+                    <textarea
+                        id="codeEditor"
+                        spellcheck="false"
+                        placeholder="-- Welcome to EX
+
+-- Write your Lua code here..."
+                    ></textarea>
+
+                </div>
+            </div>
+
+            <div class="console">
+                <div class="console-title">Output Console</div>
+
+                <div id="consoleOutput">
+                    <div class="console-message">
+                        [EX] Application ready.
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SAVES PAGE -->
+        <section id="saves" class="page">
+
+            <h2 class="section-title">Saved Scripts</h2>
+
+            <div class="toolbar">
+                <button class="action-button" id="refreshButton">
+                    Refresh Saves
+                </button>
+            </div>
+
+            <div id="savesList" class="saves-list">
+                <div class="empty-message">
+                    Loading saved scripts...
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings" class="page">
+
+            <h2 class="section-title">Settings</h2>
+
+            <div class="settings-card">
+                <h3>Appearance</h3>
+                <p style="margin-top: 10px;">Theme: Dark Mode</p>
+                <p style="margin-top: 10px;">Editor font: Consolas</p>
+            </div>
+
+            <div class="settings-card">
+                <h3>Storage</h3>
+                <p style="margin-top: 10px;">
+                    Scripts are stored in the application's scripts folder.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- BOTTOM BAR -->
+    
+<footer class="bottom-bar">
+    <span>EX APPLICATION</span>
+
+    <button class="inject-button" id="injectButton">
+        Inject
+    </button>
+</footer>
+
+
+<script>
+    const editor = document.getElementById('codeEditor');
+    const lineNumbers = document.getElementById('lineNumbers');
+    const scriptName = document.getElementById('scriptName');
+    const editorTitle = document.getElementById('editorTitle');
+    const consoleOutput = document.getElementById('consoleOutput');
+    const savesList = document.getElementById('savesList');
+
+    function logMessage(message) {
+        const line = document.createElement('div');
+        line.className = 'console-message';
+        line.textContent = '[EX] ' + message;
+        consoleOutput.appendChild(line);
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+    }
+
+    
+    // LUA OUTPUT LISTENER
+window.exAPI.onLuaOutput((message) => {
+    logMessage(message);
+});
+
+    // LINE NUMBERS
+    function updateLineNumbers() {
+        const count = editor.value.split('\n').length;
+
+        lineNumbers.textContent = Array.from(
+            { length: count },
+            (_, i) => i + 1
+        ).join('\n');
+    }
+
+    editor.addEventListener('input', updateLineNumbers);
+
+    editor.addEventListener('scroll', () => {
+        lineNumbers.scrollTop = editor.scrollTop;
+    });
+
+    // NAVIGATION
+    document.querySelectorAll('.nav-button').forEach(button => {
+        button.addEventListener('click', () => {
+            document.querySelectorAll('.nav-button').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            button.classList.add('active');
+
+            document.getElementById(button.dataset.page)
+                .classList.add('active');
+
+            if (button.dataset.page === 'saves') {
+                loadSaves();
+            }
+        });
+    });
+
+    // SCRIPT NAME
+    function getValidName() {
+        const name = scriptName.value.trim().replace(/\.lua$/i, '');
+
+        if (!/^[a-zA-Z0-9 _-]{1,60}$/.test(name)) {
+            throw new Error('Please enter a valid script name.');
+        }
+
+        return name;
+    }
+
+    function updateEditorTitle() {
+        editorTitle.textContent =
+            (scriptName.value.trim() || 'Untitled') + '.lua';
+    }
+
+    scriptName.addEventListener('input', updateEditorTitle);
+
+    // SAVE SCRIPT
+    document.getElementById('saveButton').addEventListener('click', async () => {
+        try {
+            const name = getValidName();
+
+            await window.exAPI.saveScript(name, editor.value);
+
+            updateEditorTitle();
+            logMessage('Saved ' + name + '.lua');
+        } catch (error) {
+            logMessage('Save failed: ' + error.message);
+        }
+    });
+
+    // NEW SCRIPT
+    document.getElementById('newButton').addEventListener('click', () => {
+        editor.value = '';
+        scriptName.value = '';
+
+        updateEditorTitle();
+        updateLineNumbers();
+
+        logMessage('New script created.');
+        editor.focus();
+    });
+
+// EXECUTE BUTTON
+const executeButton = document.getElementById('executeButton');
+
+executeButton.addEventListener('click', async () => {
+    const code = editor.value;
+
+    if (!code.trim()) {
+        logMessage('ERROR: Editor is empty.');
+        return;
+    }
+
+    executeButton.disabled = true;
+    executeButton.textContent = 'Executing...';
+
+    try {
+        const result = await window.exAPI.executeScript(code);
+
+        if (result.success) {
+            logMessage('SUCCESS: ' + result.message);
+        } else {
+            logMessage('WARNING: ' + result.message);
+        }
+    } catch (error) {
+        logMessage('ERROR: ' + error.message);
+    } finally {
+        executeButton.disabled = false;
+        executeButton.textContent = 'Execute';
+    }
+});
+
+    // LOAD SAVES
+    async function loadSaves() {
+        savesList.replaceChildren();
+
+        try {
+            const scripts = await window.exAPI.listScripts();
+
+            if (scripts.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-message';
+                empty.textContent = 'No saved scripts yet.';
+                savesList.appendChild(empty);
+                return;
+            }
+
+            scripts.forEach(name => {
+                const item = document.createElement('div');
+                item.className = 'save-item';
+
+                const label = document.createElement('span');
+                label.className = 'save-name';
+                label.textContent = name + '.lua';
+
+                const loadButton = document.createElement('button');
+                loadButton.className = 'action-button';
+                loadButton.textContent = 'Load';
+
+                loadButton.addEventListener('click', async () => {
+                    try {
+                        const content = await window.exAPI.loadScript(name);
+
+                        editor.value = content;
+                        scriptName.value = name;
+
+                        updateEditorTitle();
+                        updateLineNumbers();
+
+                        document.querySelector('[data-page="home"]').click();
+
+                        logMessage('Loaded ' + name + '.lua');
+                    } catch (error) {
+                        logMessage('Load failed: ' + error.message);
+                    }
+                });
+
+                const deleteButton = document.createElement('button');
+                deleteButton.className = 'secondary-button';
+                deleteButton.textContent = 'Delete';
+
+                deleteButton.addEventListener('click', async () => {
+                    if (!confirm('Delete ' + name + '.lua?')) return;
+
+                    try {
+                        await window.exAPI.deleteScript(name);
+                        logMessage('Deleted ' + name + '.lua');
+                        await loadSaves();
+                    } catch (error) {
+                        logMessage('Delete failed: ' + error.message);
+                    }
+                });
+
+                item.append(label, loadButton, deleteButton);
+                savesList.appendChild(item);
+            });
+
+        } catch (error) {
+            const message = document.createElement('div');
+            message.className = 'empty-message';
+            message.textContent = 'Could not load saved scripts.';
+            savesList.appendChild(message);
+            logMessage('Storage error: ' + error.message);
+        }
+    }
+
+    document.getElementById('refreshButton')
+        .addEventListener('click', loadSaves);
+
+// ROBLOX BUTTON
+const injectButton = document.getElementById('injectButton');
+
+injectButton.addEventListener('click', async () => {
+    injectButton.disabled = true;
+    injectButton.textContent = 'Checking...';
+
+    try {
+        const result = await window.exAPI.checkRoblox();
+
+        if (result.running) {
+            injectButton.textContent = 'Roblox Detected';
+            logMessage('SUCCESS: ' + result.message);
+        } else {
+            injectButton.textContent = 'Roblox Not Found';
+            logMessage('WARNING: ' + result.message);
+        }
+
+    } catch (error) {
+        injectButton.textContent = 'Check Failed';
+        logMessage('ERROR: ' + error.message);
+
+    } finally {
+        injectButton.disabled = false;
+    }
+});
+
+    // INITIAL SETUP
+    updateLineNumbers();
+    updateEditorTitle();
+    loadSaves();
+</script>
+
+</body>
+</html>

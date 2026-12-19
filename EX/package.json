@@ -1,0 +1,44 @@
+
+{
+  "name": "ex-application",
+  "version": "1.0.0",
+  "description": "EX Desktop Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.ex.desktop",
+    "productName": "EX",
+    "directories": {
+      "output": "dist"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "TVGAMER-rblx",
+      "repo": "EX-Software-Studios",
+      "releaseType": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "fengari": "^0.1.5"
+  }
+}
