@@ -1,10 +1,10 @@
-# EX Software Studios — Version History
+ EX Software Studios — Version History
 
 This file tracks releases, updates, improvements, and fixes across EX Software Studios projects.
 
-## EX Animate
+EX Animate
 
-### Version 1.0.0
+Version 1.0.0
 - Initial public release.
 - Added drawing and animation tools.
 - Added layers and frame management.
@@ -12,6 +12,6 @@ This file tracks releases, updates, improvements, and fixes across EX Software S
 - Added GIF exporting.
 - Added project saving and loading.
 
-## Upcoming Releases
+Upcoming Releases
 
 Future updates will be documented here as they are released.
