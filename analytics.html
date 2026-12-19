@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EX Software Studios - Analytics</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: #111318;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: #1b1e26;
+            border: 1px solid #303440;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            border: 1px solid #444b5a;
+            border-radius: 7px;
+            background: #111318;
+            color: white;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #478fff;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #3478df;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat {
+            background: #252a35;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .stat h2 {
+            color: #478fff;
+            font-size: 32px;
+            margin: 10px 0 0;
+        }
+
+        .muted {
+            color: #999;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 1px solid #303440;
+        }
+
+        th {
+            color: #999;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #ff7777;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>EX Software Studios</h1>
+    <p class="subtitle">Private Installation Analytics Dashboard</p>
+
+    <section class="panel" id="loginPanel">
+        <h2>Administrator Login</h2>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email address"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            autocomplete="current-password"
+        >
+
+        <button id="loginButton">Sign In</button>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+
+        <div class="panel">
+            <h2>Installation Statistics</h2>
+
+            <div class="cards">
+                <div class="stat">
+                    <p>EX Registrations</p>
+                    <h2 id="exCount">—</h2>
+                </div>
+
+                <div class="stat">
+                    <p>EX Animate Registrations</p>
+                    <h2 id="animateCount">—</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Recent Registrations</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Application</th>
+                        <th>Version</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="records"></tbody>
+            </table>
+
+            <p id="recordMessage" class="muted"></p>
+        </div>
+
+        <button id="refreshButton">Refresh Statistics</button>
+        <button id="logoutButton">Sign Out</button>
+
+    </section>
+
+</div>
+
+<script type="module">
+    import { createClient } from
+        "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL =
+        "https://xfgalvcmpqdouepegbkh.supabase.co";
+
+    const SUPABASE_KEY =
+        "sb_publishable_ebmHZtoxxOLiJ8XD9pdz4g_TZ-KjpI9";
+
+    const supabase = createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
+
+    const loginPanel = document.getElementById("loginPanel");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+
+    async function loadDashboard() {
+        message.textContent = "";
+
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            dashboard.classList.add("hidden");
+            loginPanel.classList.remove("hidden");
+            return;
+        }
+
+        loginPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        await loadStatistics();
+    }
+
+    async function loadStatistics() {
+        const { count: exTotal, error: exError } =
+            await supabase
+                .from("installations")
+                .select("*", { count: "exact", head: true })
+                .eq("app_name", "EX");
+
+        const { count: animateTotal, error: animateError } =
+            await supabase
+                .from("installations")
+                .select("*", { count: "exact", head: true })
+                .eq("app_name", "EX Animate");
+
+        if (exError || animateError) {
+            document.getElementById("recordMessage").textContent =
+                "Could not load statistics. Check your login and database permissions.";
+            return;
+        }
+
+        document.getElementById("exCount").textContent =
+            exTotal ?? 0;
+
+        document.getElementById("animateCount").textContent =
+            animateTotal ?? 0;
+
+        const { data, error } = await supabase
+            .from("installations")
+            .select("app_name, app_version, installed_at")
+            .order("installed_at", { ascending: false })
+            .limit(50);
+
+        const records = document.getElementById("records");
+        records.innerHTML = "";
+
+        if (error) {
+            document.getElementById("recordMessage").textContent =
+                "Could not load recent registrations.";
+            return;
+        }
+
+        document.getElementById("recordMessage").textContent =
+            data.length ? "" : "No registrations found yet.";
+
+        for (const item of data) {
+            const tr = document.createElement("tr");
+
+            const date = new Date(item.installed_at)
+                .toLocaleDateString();
+
+            for (const value of [
+                item.app_name,
+                item.app_version,
+                date
+            ]) {
+                const td = document.createElement("td");
+                td.textContent = value ?? "";
+                tr.appendChild(td);
+            }
+
+            records.appendChild(tr);
+        }
+    }
+
+    document.getElementById("loginButton")
+        .addEventListener("click", async () => {
+            message.textContent = "Signing in...";
+
+            const { error } = await supabase.auth
+                .signInWithPassword({
+                    email: document.getElementById("email").value,
+                    password: document.getElementById("password").value
+                });
+
+            if (error) {
+                message.textContent = error.message;
+                return;
+            }
+
+            await loadDashboard();
+        });
+
+    document.getElementById("refreshButton")
+        .addEventListener("click", loadStatistics);
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", async () => {
+            await supabase.auth.signOut();
+            await loadDashboard();
+        });
+
+    loadDashboard();
+</script>
+
+</body>
+</html>
