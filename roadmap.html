@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EX Animate Roadmap | EX Software Studios</title>
+    <meta name="description" content="Explore the development roadmap and upcoming milestones for EX Animate.">
+
+    <style>
+        :root {
+            --bg: #080b12;
+            --surface: #0e1420;
+            --surface2: #121c2b;
+            --border: rgba(255,255,255,.09);
+            --text: #f1f5fc;
+            --muted: #929eb1;
+            --blue: #5798ff;
+            --blue-light: #86b5ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(8,11,18,.9);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav {
+            max-width: 1150px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 750;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: linear-gradient(145deg,#68a8ff,#2868d7);
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 23px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        .hero {
+            padding-top: 95px;
+            padding-bottom: 80px;
+            border-bottom: 1px solid var(--border);
+            background:
+                radial-gradient(ellipse at 80% 30%,rgba(48,110,220,.2),transparent 45%),
+                radial-gradient(ellipse at 15% 100%,rgba(40,90,180,.08),transparent 40%);
+        }
+
+        .eyebrow {
+            color: var(--blue-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 18px 0 12px;
+            font-size: clamp(42px,7vw,67px);
+            line-height: 1.1;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: var(--blue-light);
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .meta-pill {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: #b5c4d8;
+            background: rgba(255,255,255,.025);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section {
+            padding-top: 65px;
+            padding-bottom: 65px;
+        }
+
+        .section-title {
+            margin-bottom: 28px;
+        }
+
+        .section-title h2 {
+            margin: 8px 0;
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .roadmap {
+            display: grid;
+            gap: 15px;
+        }
+
+        .milestone {
+            position: relative;
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: linear-gradient(145deg,#111a28,#0d131e);
+            transition: border-color .2s, transform .2s;
+        }
+
+        .milestone:hover {
+            border-color: rgba(87,152,255,.35);
+            transform: translateY(-2px);
+        }
+
+        .milestone.featured {
+            border-color: rgba(87,152,255,.3);
+            background:
+                radial-gradient(ellipse at 100% 0%,rgba(48,110,220,.13),transparent 55%),
+                #111a28;
+        }
+
+        .milestone-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .version {
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 1px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .released {
+            color: #8ce0ae;
+            background: rgba(65,190,115,.12);
+            border: 1px solid rgba(65,190,115,.2);
+        }
+
+        .planned {
+            color: var(--blue-light);
+            background: rgba(87,152,255,.1);
+            border: 1px solid rgba(87,152,255,.2);
+        }
+
+        .future {
+            color: #c2b4ff;
+            background: rgba(151,120,255,.1);
+            border: 1px solid rgba(151,120,255,.2);
+        }
+
+        .milestone h3 {
+            margin: 13px 0 6px;
+            font-size: 21px;
+        }
+
+        .milestone > p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .feature {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: rgba(255,255,255,.025);
+            color: #b9c5d7;
+            font-size: 11px;
+        }
+
+        .vision {
+            padding: 30px;
+            border: 1px solid rgba(87,152,255,.22);
+            border-radius: 14px;
+            background:
+                radial-gradient(ellipse at 95% 20%,rgba(48,110,220,.15),transparent 50%),
+                #101827;
+        }
+
+        .vision h2 {
+            margin: 10px 0;
+            font-size: 25px;
+        }
+
+        .vision p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .notice {
+            margin-top: 25px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(255,255,255,.025);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .notice strong {
+            color: var(--text);
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 17px;
+            border-radius: 8px;
+            background: #347be9;
+            color: white;
+            font-size: 12px;
+            font-weight: 750;
+            transition: .2s;
+        }
+
+        .button:hover {
+            background: #4a8cff;
+            transform: translateY(-2px);
+        }
+
+        .button.secondary {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+        }
+
+        footer {
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: #768398;
+            font-size: 12px;
+        }
+
+        .footer-inner {
+            max-width: 1050px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media(max-width:700px) {
+            .nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .hero {
+                padding-top: 65px;
+                padding-bottom: 60px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="nav">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">EX</span>
+            <span>EX Software Studios</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="versions/index.html">Releases</a>
+            <a href="roadmap.html" class="active">Roadmap</a>
+            <a href="index.html#downloads">Downloads</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <span class="eyebrow">EX ANIMATE / DEVELOPMENT ROADMAP</span>
+
+            <h1>
+                The future of<br>
+                <span>EX Animate.</span>
+            </h1>
+
+            <p>
+                Follow the development of EX Animate as we work
+                toward a more capable, refined, and professional
+                creative application. Explore planned milestones,
+                upcoming improvements, and the long-term vision.
+            </p>
+
+            <div class="hero-meta">
+                <span class="meta-pill">Current release: 1.1.0</span>
+                <span class="meta-pill">2D Studio Development</span>
+                <span class="meta-pill">Living roadmap</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section container">
+
+        <div class="section-title">
+            <span class="eyebrow">THE DEVELOPMENT PLAN</span>
+            <h2>Milestone overview</h2>
+            <p>
+                Each milestone represents a development stage.
+                Features and priorities may change as EX Animate
+                evolves.
+            </p>
+        </div>
+
+        <div class="roadmap">
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.1.0</span>
+                    <span class="status released">Released</span>
+                </div>
+                <h3>Analytics Foundation</h3>
+                <p>
+                    Establish a stronger foundation for installation
+                    tracking, analytics registration, and user consent.
+                </p>
+                <div class="features">
+                    <span class="feature">Unique installation tracking</span>
+                    <span class="feature">Supabase integration</span>
+                    <span class="feature">Duplicate detection</span>
+                    <span class="feature">Consent handling</span>
+                </div>
+            </article>
+
+            <article class="milestone featured">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.2.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Workspace Evolution</h3>
+                <p>
+                    Improve the overall application workspace and
+                    make its interface more organized and consistent.
+                </p>
+                <div class="features">
+                    <span class="feature">Workspace layout</span>
+                    <span class="feature">Panel organization</span>
+                    <span class="feature">Interface refinement</span>
+                    <span class="feature">Usability improvements</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.3.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Animation Workflow</h3>
+                <p>
+                    Improve the tools and workflow used to create,
+                    organize, and preview animations.
+                </p>
+                <div class="features">
+                    <span class="feature">Timeline improvements</span>
+                    <span class="feature">Frame management</span>
+                    <span class="feature">Playback refinement</span>
+                    <span class="feature">Onion skin improvements</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.4.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Drawing Evolution</h3>
+                <p>
+                    Expand and refine the drawing and editing
+                    experience inside the 2D studio.
+                </p>
+                <div class="features">
+                    <span class="feature">Drawing tools</span>
+                    <span class="feature">Selection improvements</span>
+                    <span class="feature">Editing workflow</span>
+                    <span class="feature">Tool refinements</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.5.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Project Management</h3>
+                <p>
+                    Improve how animation projects are saved,
+                    organized, reopened, and managed.
+                </p>
+                <div class="features">
+                    <span class="feature">Project organization</span>
+                    <span class="feature">Save improvements</span>
+                    <span class="feature">Recovery improvements</span>
+                    <span class="feature">File management</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.6.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Export Improvements</h3>
+                <p>
+                    Improve the process of preparing and exporting
+                    completed animations.
+                </p>
+                <div class="features">
+                    <span class="feature">GIF export improvements</span>
+                    <span class="feature">Export settings</span>
+                    <span class="feature">Output quality</span>
+                    <span class="feature">Export workflow</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 1.7.0</span>
+                    <span class="status planned">Planned</span>
+                </div>
+                <h3>Performance & Polish</h3>
+                <p>
+                    Focus on application stability, responsiveness,
+                    consistency, and overall quality.
+                </p>
+                <div class="features">
+                    <span class="feature">Performance</span>
+                    <span class="feature">Stability</span>
+                    <span class="feature">Interface polish</span>
+                    <span class="feature">Usability refinement</span>
+                </div>
+            </article>
+
+            <article class="milestone featured">
+                <div class="milestone-top">
+                    <span class="version">VERSION 2.0.0</span>
+                    <span class="status future">Major milestone</span>
+                </div>
+                <h3>EX Animate — Next Generation</h3>
+                <p>
+                    A major application-wide evolution, bringing
+                    together the lessons and improvements from
+                    earlier development milestones.
+                </p>
+                <div class="features">
+                    <span class="feature">Major 2D experience upgrade</span>
+                    <span class="feature">Workflow evolution</span>
+                    <span class="feature">Application architecture</span>
+                    <span class="feature">Long-term foundation</span>
+                </div>
+            </article>
+
+            <article class="milestone">
+                <div class="milestone-top">
+                    <span class="version">VERSION 2.x AND BEYOND</span>
+                    <span class="status future">Future vision</span>
+                </div>
+                <h3>Beyond the 2D Studio</h3>
+                <p>
+                    Explore future creative capabilities, additional
+                    workflows, and the possibility of expanding
+                    EX Animate into 3D animation.
+                </p>
+                <div class="features">
+                    <span class="feature">Future creative tools</span>
+                    <span class="feature">Advanced workflows</span>
+                    <span class="feature">3D research</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="section container">
+        <div class="vision">
+            <span class="eyebrow">THE LONG-TERM VISION</span>
+            <h2>More than an animation application.</h2>
+            <p>
+                The goal is to develop EX Animate into a capable
+                creative environment. The immediate focus remains
+                on building a strong 2D animation studio. Future
+                possibilities, including 3D animation, will be
+                explored when the foundation is ready.
+            </p>
+        </div>
+
+        <div class="notice">
+            <strong>Roadmap note:</strong>
+            This roadmap represents current development intentions,
+            not guaranteed release dates or promises. Features,
+            priorities, and milestone contents may change.
+        </div>
+
+        <div class="links">
+            <a class="button" href="versions/index.html">
+                Explore release history →
+            </a>
+
+            <a class="button secondary" href="index.html">
+                Back to EX Software Studios
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <strong>EX Software Studios</strong>
+        <span>© 2026 EX Software Studios. All rights reserved.</span>
+    </div>
+</footer>
+
+</body>
+</html>
