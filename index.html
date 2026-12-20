@@ -44,23 +44,27 @@
             text-decoration: none;
         }
 
+        /* NAVIGATION */
+
         .site-header {
             position: sticky;
             top: 0;
             z-index: 100;
             background: rgba(8,11,18,.88);
             backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
         }
 
         .nav-inner {
-            max-width: 1200px;
+            max-width: 1150px;
+            min-height: 70px;
             margin: auto;
-            padding: 16px 28px;
+            padding: 14px 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 25px;
+            gap: 22px;
         }
 
         .brand {
@@ -70,6 +74,7 @@
             font-weight: 750;
             letter-spacing: -.5px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .brand-mark {
@@ -88,7 +93,8 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 27px;
+            justify-content: flex-end;
+            gap: 23px;
             flex-wrap: wrap;
         }
 
@@ -96,6 +102,7 @@
             color: var(--muted);
             font-size: 13px;
             font-weight: 600;
+            white-space: nowrap;
             transition: color .2s;
         }
 
@@ -108,14 +115,25 @@
             background: #286bd6;
             padding: 9px 15px;
             border-radius: 8px;
+            transition: background .2s, transform .2s;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-            padding-left: 28px;
-            padding-right: 28px;
+        .nav-links .nav-download:hover {
+            color: white;
+            background: #3c80ed;
+            transform: translateY(-1px);
         }
+
+        /* GENERAL LAYOUT */
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        /* HERO */
 
         .hero {
             position: relative;
@@ -211,6 +229,8 @@
             background: rgba(255,255,255,.025);
         }
 
+        /* SECTIONS */
+
         .section {
             padding-top: 85px;
             padding-bottom: 85px;
@@ -236,6 +256,8 @@
             max-width: 410px;
             font-size: 14px;
         }
+
+        /* PROJECT CARDS */
 
         .project-grid {
             display: grid;
@@ -309,142 +331,7 @@
         .text-link:hover {
             color: white;
         }
-
-        .release-section {
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            background: #0b101a;
-        }
-
-        .release-panel {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-            padding: 30px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: linear-gradient(110deg,#111d30,#101725);
-        }
-
-        .release-info h3 {
-            margin: 8px 0;
-            font-size: 23px;
-        }
-
-        .release-info p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .release-version {
-            display: inline-block;
-            color: var(--blue-light);
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-        }
-
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(2,minmax(0,1fr));
-            gap: 18px;
-        }
-
-        .download-card {
-            padding: 25px;
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            background: var(--surface);
-        }
-
-        .download-card h3 {
-            margin: 0 0 5px;
-            font-size: 19px;
-        }
-
-        .download-card p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .download-card .version {
-            color: var(--blue-light);
-            font-weight: 700;
-            font-size: 11px;
-            letter-spacing: .7px;
-        }
-
-        .download-card .button {
-            margin-top: 12px;
-        }
-
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 28px;
-            color: #768398;
-            font-size: 12px;
-        }
-
-        .footer-inner {
-            max-width: 1200px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .footer-brand {
-            color: var(--text);
-            font-weight: 750;
-        }
-
-        @media(max-width:760px) {
-            .nav-inner {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-            .hero {
-                padding-top: 80px;
-                padding-bottom: 75px;
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-
-            .project-grid,
-            .download-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-heading,
-            .release-panel,
-            .footer-inner {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .section {
-                padding-top: 65px;
-                padding-bottom: 65px;
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            *,*::before,*::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-            }
-        }
-    </style>
+</style>
 </head>
 
 <body>
@@ -460,6 +347,7 @@
             <a href="#home">Home</a>
             <a href="#projects">Projects</a>
             <a href="versions/index.html">Releases</a>
+            <a href="roadmap.html">Roadmap</a>
             <a href="#downloads">Downloads</a>
             <a href="analytics.html">Analytics</a>
             <a href="#downloads" class="nav-download">Get EX Software ↗</a>
@@ -641,6 +529,177 @@
         <span>© 2026 EX Software Studios. All rights reserved.</span>
     </div>
 </footer>
+
+<style>
+    /* RELEASE ARCHIVE */
+
+    .release-section {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: #0b101a;
+    }
+
+    .release-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(110deg,#111d30,#101725);
+    }
+
+    .release-info h3 {
+        margin: 8px 0;
+        font-size: 23px;
+    }
+
+    .release-info p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .release-version {
+        display: inline-block;
+        color: var(--blue-light);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    /* DOWNLOADS */
+
+    .download-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 18px;
+    }
+
+    .download-card {
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        background: var(--surface);
+    }
+
+    .download-card h3 {
+        margin: 0 0 5px;
+        font-size: 19px;
+    }
+
+    .download-card p {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .download-card .version {
+        color: var(--blue-light);
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: .7px;
+    }
+
+    .download-card .button {
+        margin-top: 12px;
+    }
+
+    /* FOOTER */
+
+    .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 28px;
+        color: #768398;
+        font-size: 12px;
+    }
+
+    .footer-inner {
+        max-width: 1150px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .footer-brand {
+        color: var(--text);
+        font-weight: 750;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width:900px) {
+        .nav-inner {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .nav-links {
+            justify-content: flex-start;
+            gap: 18px;
+        }
+    }
+
+    @media(max-width:760px) {
+        .nav-inner {
+            padding: 14px 20px;
+        }
+
+        .nav-links {
+            gap: 14px;
+        }
+
+        .hero {
+            padding-top: 80px;
+            padding-bottom: 75px;
+        }
+
+        .hero h1 {
+            letter-spacing: -2px;
+        }
+
+        .project-grid,
+        .download-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-heading,
+        .release-panel,
+        .footer-inner {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .section {
+            padding-top: 65px;
+            padding-bottom: 65px;
+        }
+    }
+
+    @media(max-width:420px) {
+        .nav-links {
+            gap: 12px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+        }
+
+        .brand {
+            font-size: 14px;
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        *,*::before,*::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
 
 </body>
 </html>
