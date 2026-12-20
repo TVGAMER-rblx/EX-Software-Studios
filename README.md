@@ -7,7 +7,7 @@ This repository contains information, project details, and links to software dev
 ## Our Software
 
 ### 1. EX Animate
-**Latest Version:** 1.0.5
+**Latest Version:** 1.1.0
 
 A 2D animation application featuring:
 - Drawing tools
