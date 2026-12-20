@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,27 +43,25 @@
             text-decoration: none;
         }
 
-        /* NAVIGATION */
+        /* HEADER — MATCHES ROADMAP */
 
-        .site-header {
+        .header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(8,11,18,.88);
+            z-index: 10;
+            background: rgba(8,11,18,.9);
             backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
         }
 
-        .nav-inner {
+        .nav {
             max-width: 1150px;
-            min-height: 70px;
             margin: auto;
-            padding: 14px 25px;
+            padding: 15px 25px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 22px;
+            align-items: center;
+            gap: 20px;
         }
 
         .brand {
@@ -72,28 +69,20 @@
             align-items: center;
             gap: 12px;
             font-weight: 750;
-            letter-spacing: -.5px;
-            white-space: nowrap;
-            flex-shrink: 0;
         }
 
-        .brand-mark {
+        .brand-icon {
             width: 38px;
             height: 38px;
             display: grid;
             place-items: center;
             border-radius: 11px;
             background: linear-gradient(145deg,#68a8ff,#2868d7);
-            color: white;
-            font-size: 17px;
             font-weight: 900;
-            box-shadow: 0 5px 24px rgba(60,130,255,.25);
         }
 
         .nav-links {
             display: flex;
-            align-items: center;
-            justify-content: flex-end;
             gap: 23px;
             flex-wrap: wrap;
         }
@@ -101,27 +90,12 @@
         .nav-links a {
             color: var(--muted);
             font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: color .2s;
+            font-weight: 650;
         }
 
-        .nav-links a:hover {
+        .nav-links a:hover,
+        .nav-links a.active {
             color: white;
-        }
-
-        .nav-links .nav-download {
-            color: white;
-            background: #286bd6;
-            padding: 9px 15px;
-            border-radius: 8px;
-            transition: background .2s, transform .2s;
-        }
-
-        .nav-links .nav-download:hover {
-            color: white;
-            background: #3c80ed;
-            transform: translateY(-1px);
         }
 
         /* GENERAL LAYOUT */
@@ -331,123 +305,26 @@
         .text-link:hover {
             color: white;
         }
-        
-/* ROADMAP-MATCHING HEADER */
 
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    width: 100%;
-    height: 80px;
-    background: #080b12;
-    border-bottom: 1px solid rgba(255,255,255,.06);
-    backdrop-filter: none;
-}
-
-.nav-inner {
-    width: 100%;
-    max-width: none;
-    height: 80px;
-    margin: 0;
-    padding: 4px 27px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 17px;
-    color: #f5f7fc;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -.7px;
-    white-space: nowrap;
-}
-
-.brand-mark {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: 18px;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(145deg,#68a8ff,#2868d7);
-    color: white;
-    font-size: 23px;
-    font-weight: 900;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 34px;
-    flex-wrap: nowrap;
-}
-
-.nav-links a {
-    color: #929bad;
-    font-size: 19px;
-    font-weight: 750;
-    white-space: nowrap;
-    transition: color .2s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #ffffff;
-}
-
-@media(max-width: 850px) {
-    .site-header {
-        height: auto;
-    }
-
-    .nav-inner {
-        height: auto;
-        min-height: 80px;
-        padding: 12px 20px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .nav-links {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .nav-links a {
-        font-size: 15px;
-    }
-}
-
-</style>
+    </style>
 </head>
 
 <body>
 
-<header class="site-header">
-    <div class="nav-inner">
-        <a href="#home" class="brand">
-            <span class="brand-mark">EX</span>
+<header class="header">
+    <div class="nav">
+        <a class="brand" href="index.html">
+            <span class="brand-icon">EX</span>
             <span>EX Software Studios</span>
         </a>
 
-        
-<nav class="nav-links" aria-label="Main navigation">
-    <a href="#home" class="active">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="versions/index.html">Releases</a>
-    <a href="roadmap.html">Roadmap</a>
-    <a href="#downloads">Downloads</a>
-</nav>
-
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="versions/index.html">Releases</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="index.html#downloads">Downloads</a>
+        </nav>
     </div>
 </header>
 
@@ -538,8 +415,7 @@
 
         </div>
     </section>
-
-    <section class="section release-section" id="updates">
+        <section class="section release-section" id="updates">
         <div class="container">
             <div class="section-heading">
                 <div>
@@ -724,24 +600,12 @@
         font-weight: 750;
     }
 
-    /* RESPONSIVE DESIGN */
+    /* ROADMAP-MATCHING HEADER RESPONSIVE DESIGN */
 
-    @media(max-width:900px) {
-        .nav-inner {
+    @media(max-width:700px) {
+        .nav {
             align-items: flex-start;
             flex-direction: column;
-            gap: 13px;
-        }
-
-        .nav-links {
-            justify-content: flex-start;
-            gap: 18px;
-        }
-    }
-
-    @media(max-width:760px) {
-        .nav-inner {
-            padding: 14px 20px;
         }
 
         .nav-links {
@@ -749,14 +613,18 @@
         }
 
         .hero {
-            padding-top: 80px;
-            padding-bottom: 75px;
+            padding-top: 65px;
+            padding-bottom: 60px;
         }
 
         .hero h1 {
             letter-spacing: -2px;
         }
+    }
 
+    /* OTHER RESPONSIVE DESIGN */
+
+    @media(max-width:760px) {
         .project-grid,
         .download-grid {
             grid-template-columns: 1fr;
@@ -772,20 +640,6 @@
         .section {
             padding-top: 65px;
             padding-bottom: 65px;
-        }
-    }
-
-    @media(max-width:420px) {
-        .nav-links {
-            gap: 12px;
-        }
-
-        .nav-links a {
-            font-size: 12px;
-        }
-
-        .brand {
-            font-size: 14px;
         }
     }
 
