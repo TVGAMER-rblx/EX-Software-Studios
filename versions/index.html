@@ -4,129 +4,733 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Version History | EX Software Studios</title>
-    <link rel="stylesheet" href="../style.css">
-</head>
-<body>
 
-    <header>
-        <h1>EX Software Studios</h1>
-        <p>Building software. Creating possibilities.</p>
+    <title>Release Archive | EX Software Studios</title>
+    <meta name="description" content="Explore the official release history of EX Software Studios applications.">
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        :root {
+            --bg: #080d18;
+            --surface: #101827;
+            --surface-light: #151f31;
+            --border: rgba(148, 163, 184, 0.15);
+            --text: #f1f5f9;
+            --muted: #91a0b6;
+            --blue: #5795ff;
+            --blue-light: #8bb8ff;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.archive-page {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            line-height: 1.6;
+        }
+
+        .archive-page a {
+            text-decoration: none;
+        }
+
+        .archive-container {
+            width: min(1120px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        .archive-header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(8, 13, 24, 0.94);
+        }
+
+        .archive-nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .archive-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: -0.3px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(87, 149, 255, 0.35);
+            border-radius: 11px;
+            background: linear-gradient(145deg, #19345e, #101b30);
+            color: #a9cbff;
+            font-size: 16px;
+            font-weight: 850;
+        }
+
+        .archive-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .archive-nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .archive-nav-links a:hover,
+        .archive-nav-links a.active {
+            color: var(--text);
+        }
+
+        .archive-hero {
+            padding: 92px 0 65px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+            background:
+                radial-gradient(ellipse at 80% 20%,
+                    rgba(49, 107, 204, 0.19), transparent 48%),
+                radial-gradient(ellipse at 10% 80%,
+                    rgba(32, 75, 142, 0.12), transparent 45%);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--blue-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 19px;
+            height: 2px;
+            background: var(--blue);
+        }
+
+        .archive-hero h1 {
+            max-width: 750px;
+            margin: 20px 0 17px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+            font-weight: 780;
+        }
+
+        .archive-hero h1 span {
+            color: var(--blue-light);
+        }
+
+        .hero-description {
+            max-width: 610px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .archive-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .meta-item {
+            padding: 9px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(16, 24, 39, 0.65);
+            color: #c0ccdc;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .archive-content {
+            padding: 68px 0 90px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading h2 {
+            margin: 8px 0 0;
+            font-size: 26px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .featured-release {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 30px;
+            padding: 34px;
+            margin-bottom: 65px;
+            overflow: hidden;
+            border: 1px solid rgba(87, 149, 255, 0.29);
+            border-radius: 19px;
+            background:
+                radial-gradient(ellipse at 95% 10%,
+                    rgba(60, 119, 213, 0.23), transparent 50%),
+                linear-gradient(125deg, #14233a, #101827 70%);
+        }
+
+        .featured-release::after {
+            content: "1.1";
+            position: absolute;
+            right: 150px;
+            top: -50px;
+            color: rgba(255, 255, 255, 0.025);
+            font-size: 210px;
+            font-weight: 900;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 10px;
+            border: 1px solid rgba(87, 149, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(87, 149, 255, 0.1);
+            color: #a9cbff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .featured-release h3 {
+            margin: 18px 0 5px;
+            font-size: 29px;
+            letter-spacing: -1px;
+        }
+
+        .featured-subtitle {
+            margin: 0 0 12px;
+            color: var(--blue-light);
+            font-size: 14px;
+            font-weight: 650;
+        }
+
+        .featured-description {
+            max-width: 580px;
+            margin: 0;
+            color: #aab8ca;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .featured-action {
+            position: relative;
+            z-index: 2;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 19px;
+            border: 1px solid #6ca4ff;
+            border-radius: 9px;
+            background: #397ce0;
+            color: white !important;
+            font-size: 13px;
+            font-weight: 750;
+            transition: transform 0.2s, background 0.2s,
+                        box-shadow 0.2s;
+            white-space: nowrap;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-2px);
+            background: #4b8bed;
+            box-shadow: 0 8px 25px rgba(57, 124, 224, 0.23);
+        }
+
+        .release-group {
+            margin-top: 58px;
+        }
+
+        .release-group-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 19px;
+        }
+
+        .product-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--surface-light);
+            color: var(--blue-light);
+            font-size: 15px;
+            font-weight: 850;
+        }
+
+        .release-group-header h2 {
+            margin: 0;
+            font-size: 19px;
+            letter-spacing: -0.4px;
+        }
+
+        .release-group-header p {
+            margin: 1px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .release-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .release-row {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+            transition: border-color 0.2s ease,
+                        background 0.2s ease,
+                        transform 0.2s ease;
+        }
+
+        .release-row:hover {
+            transform: translateY(-2px);
+            border-color: rgba(87, 149, 255, 0.4);
+            background: var(--surface-light);
+        }
+
+        .release-version {
+            color: #a9cbff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .release-info h3 {
+            margin: 0;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .release-info p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .release-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--blue-light);
+            font-size: 12px;
+            font-weight: 750;
+            white-space: nowrap;
+            transition: gap 0.2s ease, color 0.2s ease;
+        }
+
+        .release-link:hover {
+            gap: 11px;
+            color: white;
+        }
+
+        .archive-footer {
+            padding: 27px 0;
+            border-top: 1px solid var(--border);
+            background: #070b13;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-content p {
+            margin: 0;
+            color: #718097;
+            font-size: 12px;
+        }
+
+        .footer-content a {
+            color: #a9cbff;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        @media (max-width: 700px) {
+            .archive-container {
+                width: min(100% - 32px, 1120px);
+            }
+
+            .archive-nav {
+                min-height: 68px;
+            }
+
+            .archive-nav-links {
+                gap: 13px;
+            }
+
+            .archive-nav-links a {
+                font-size: 11px;
+            }
+
+            .archive-hero {
+                padding: 65px 0 48px;
+            }
+
+            .archive-hero h1 {
+                letter-spacing: -1.8px;
+            }
+
+            .featured-release {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 22px;
+            }
+
+            .featured-action {
+                justify-self: start;
+            }
+
+            .featured-release::after {
+                right: 0;
+                font-size: 140px;
+            }
+
+            .release-row {
+                grid-template-columns: 1fr auto;
+                gap: 8px 14px;
+                padding: 17px;
+            }
+
+            .release-version {
+                grid-column: 1 / -1;
+            }
+
+            .release-link {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .section-heading {
+                align-items: start;
+                flex-direction: column;
+            }
+
+            .footer-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .archive-brand {
+                font-size: 12px;
+            }
+
+            .brand-mark {
+                width: 33px;
+                height: 33px;
+            }
+
+            .archive-nav-links {
+                gap: 10px;
+            }
+
+            .archive-nav-links a {
+                font-size: 10px;
+            }
+
+            .release-row {
+                grid-template-columns: 1fr;
+            }
+
+            .release-link {
+                grid-column: 1;
+                grid-row: auto;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body class="archive-page">
+
+    <header class="archive-header">
+        <div class="archive-container archive-nav">
+
+            <a class="archive-brand" href="../index.html">
+                <span class="brand-mark">EX</span>
+                <span>EX SOFTWARE STUDIOS</span>
+            </a>
+
+            <nav class="archive-nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="index.html" class="active">Releases</a>
+            </nav>
+
+        </div>
     </header>
 
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="index.html">Version History</a>
-        <a href="../index.html#downloads">Downloads</a>
-    </nav>
+    <section class="archive-hero">
+        <div class="archive-container">
 
-    <main>
-        <section class="section">
-            <p class="eyebrow">RELEASE ARCHIVE</p>
-            <h2>Version History</h2>
-            <p>
-                Explore the releases, improvements, and development
-                milestones of EX Software Studios.
+            <span class="eyebrow">OFFICIAL RELEASE ARCHIVE</span>
+
+            <h1>
+                Built over time.<br>
+                <span>Improved with every release.</span>
+            </h1>
+
+            <p class="hero-description">
+                Explore the development history of EX Software Studios.
+                Discover product updates, improvements, fixes, and
+                milestones across our software.
             </p>
 
-            <h2>EX Animate</h2>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <p class="eyebrow">SPECIAL RELEASE</p>
-                    <h3>Version 1.1.0</h3>
-                    <p>Analytics & Installation Tracking Overhaul</p>
-                    <a href="ex-animate-1.1.0.html">View Full Release →</a>
-                </div>
+            <div class="archive-meta">
+                <span class="meta-item">08 EX Animate releases</span>
+                <span class="meta-item">01 EX release</span>
+                <span class="meta-item">Official release archive</span>
             </div>
 
-            <div class="project-card">
-                <div class="project-icon">EX</div>
+        </div>
+    </section>
+
+    <main class="archive-content">
+        <div class="archive-container">
+
+            <div class="section-heading">
                 <div>
-                    <h3>Version 1.0.9</h3>
-                    <p>Diagnostic Improvements</p>
-                    <a href="ex-animate-1.0.9.html">View Full Release →</a>
+                    <span class="eyebrow">LATEST RELEASE</span>
+                    <h2>What's new</h2>
                 </div>
+                <p>Our most recent public release.</p>
             </div>
 
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.8</h3>
-                    <p>Analytics Fixes</p>
-                    <a href="ex-animate-1.0.8.html">View Full Release →</a>
+            <article class="featured-release">
+
+                <div class="featured-content">
+                    <span class="featured-label">
+                        ★ &nbsp; FEATURED RELEASE
+                    </span>
+
+                    <h3>EX Animate 1.1.0</h3>
+
+                    <p class="featured-subtitle">
+                        Analytics & Installation Tracking Overhaul
+                    </p>
+
+                    <p class="featured-description">
+                        An important development milestone featuring
+                        improved unique installation tracking,
+                        analytics consent handling, duplicate
+                        detection, and a more reliable analytics
+                        infrastructure.
+                    </p>
                 </div>
-            </div>
 
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.7</h3>
-                    <p>Analytics Improvements</p>
-                    <a href="ex-animate-1.0.7.html">View Full Release →</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.4</h3>
-                    <p>Update System Diagnostics</p>
-                    <a href="ex-animate-1.0.4.html">View Full Release →</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.2</h3>
-                    <p>Automatic Updates</p>
-                    <a href="ex-animate-1.0.2.html">View Full Release →</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.1</h3>
-                    <p>Bug Fixes</p>
-                    <a href="ex-animate-1.0.1.html">View Full Release →</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.0</h3>
-                    <p>Initial Release</p>
-                    <a href="ex-animate-1.0.0.html">View Full Release →</a>
-                </div>
-            </div>
-
-            <h2>EX</h2>
-
-            <div class="project-card">
-                <div class="project-icon">EX</div>
-                <div>
-                    <h3>Version 1.0.0</h3>
-                    <p>Initial Release</p>
-                    <p>Roblox process detection, Lua output testing, and code saving.</p>
-                    <a href="https://github.com/TVGAMER-rblx/EX-Releases/releases/tag/v1.0.0">
-                        View EX Release →
+                <div class="featured-action">
+                    <a class="primary-button"
+                       href="ex-animate-1.1.0.html">
+                        Explore Release <span>→</span>
                     </a>
                 </div>
+
+            </article>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PRODUCT HISTORY</span>
+                    <h2>All releases</h2>
+                </div>
+                <p>Browse the public release history.</p>
             </div>
 
-            <p>
-                <a href="../index.html">← Back to Home</a>
-            </p>
-        </section>
+            <section class="release-group">
+
+                <div class="release-group-header">
+                    <div class="product-icon">EX</div>
+                    <div>
+                        <h2>EX Animate</h2>
+                        <p>2D Animation Studio</p>
+                    </div>
+                </div>
+
+                <div class="release-list">
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.9</span>
+                        <div class="release-info">
+                            <h3>Diagnostic Improvements</h3>
+                            <p>Improvements to application diagnostics and troubleshooting.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.9.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.8</span>
+                        <div class="release-info">
+                            <h3>Analytics Fixes</h3>
+                            <p>Fixes and reliability improvements for installation analytics.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.8.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.7</span>
+                        <div class="release-info">
+                            <h3>Analytics Improvements</h3>
+                            <p>Improvements to installation analytics and reporting.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.7.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.4</span>
+                        <div class="release-info">
+                            <h3>Update System Diagnostics</h3>
+                            <p>Improvements to update-system diagnostics and troubleshooting.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.4.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.2</span>
+                        <div class="release-info">
+                            <h3>Automatic Updates</h3>
+                            <p>Introduced the foundation for automatic application updates.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.2.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.1</span>
+                        <div class="release-info">
+                            <h3>Bug Fixes</h3>
+                            <p>Improvements to animation editing, Undo, Redo, and Onion Skin.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.1.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.0</span>
+                        <div class="release-info">
+                            <h3>Initial Release</h3>
+                            <p>The first public release of EX Animate.</p>
+                        </div>
+                        <a class="release-link" href="ex-animate-1.0.0.html">
+                            Details <span>→</span>
+                        </a>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="release-group">
+
+                <div class="release-group-header">
+                    <div class="product-icon">EX</div>
+                    <div>
+                        <h2>EX</h2>
+                        <p>Desktop Application</p>
+                    </div>
+                </div>
+
+                <div class="release-list">
+
+                    <article class="release-row">
+                        <span class="release-version">v1.0.0</span>
+                        <div class="release-info">
+                            <h3>Initial Release</h3>
+                            <p>Introduced Roblox process detection, Lua output testing, and code saving.</p>
+                        </div>
+                        <a class="release-link"
+                           href="https://github.com/TVGAMER-rblx/EX-Releases/releases/tag/v1.0.0"
+                           target="_blank" rel="noopener noreferrer">
+                            Release <span>↗</span>
+                        </a>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 EX Software Studios. All rights reserved.</p>
+    <footer class="archive-footer">
+        <div class="archive-container footer-content">
+            <p>© 2026 EX Software Studios. All rights reserved.</p>
+            <a href="../index.html">← Return to EX Software Studios</a>
+        </div>
     </footer>
 
 </body>
